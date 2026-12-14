@@ -309,6 +309,14 @@ class glideinMainDicts(cgWDictFile.glideinMainDicts):
             os.path.join(cgWConsts.WEB_BASE_DIR, drain_script),
         )
 
+        # Add the dynamic slot check script
+        dynamic_slot_script = "check_dynamic_slot.sh"
+        self.dicts["file_list"].add_from_file(
+            dynamic_slot_script,
+            cWDictFile.FileDictFile.make_val_tuple(cWConsts.insert_timestr(dynamic_slot_script), "exec", 60, "NOPREFIX"),
+            os.path.join(cgWConsts.WEB_BASE_DIR, dynamic_slot_script),
+        )
+
         # Add the MJF script
         mjf_script = "mjf_setparams.sh"
         self.dicts["file_list"].add_from_file(
